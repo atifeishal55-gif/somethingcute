@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something Important 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #f5e9ff, #e9d5ff, #ede9fe, #f3e8ff);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating glass card */
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(150,120,200,0.3);
+    width: 90%;
+    max-width: 420px;
+    z-index: 10;
+    animation: floatCard 6s ease-in-out infinite;
+    transition: opacity 0.5s ease;
+}
+
+@keyframes floatCard {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+h1 {
+    color: #6b46c1;
+    min-height: 80px;
+    white-space: pre-line;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 140px;
+}
+
+button {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: absolute;
+}
+
+/* YES button heartbeat */
+.yes {
+    background: linear-gradient(45deg, #c084fc, #a855f7);
+    color: white;
+    left: 35%;
+    box-shadow: 0 5px 20px rgba(168,85,247,0.4);
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.no {
+    background-color: white;
+    color: #6b46c1;
+    display: none;
+}
+
+/* Sparkles */
+.sparkle {
+    position: fixed;
+    color: #c084fc;
+    font-size: 14px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Petals */
+.petal {
+    position: fixed;
+    font-size: 18px;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: heartFloat 3s linear forwards;
+}
+
+@keyframes heartFloat {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-200px); opacity: 0; }
+}
+
+/* YES sparkle burst */
+.burst {
+    position: fixed;
+    font-size: 18px;
+    animation: burstAnim 1s ease forwards;
+}
+
+@keyframes burstAnim {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(2); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="card">
+    <h1 id="question">I wanna ask you something... 👉👈</h1>
+    <div class="buttons">
+        <button class="yes" id="yesBtn" onclick="nextQuestion()">Okei</button>
+        <button class="no" id="noBtn">No 🙈</button>
+    </div>
+</div>
+
+<script>
+
+let step = 0;
+let yesScale = 1;
+
+const questions = [
+    "Are you ready????",
+    "Okay… here it goes… ",
+    "You make my days brighter ☀️",
+    "You make me smile for no reason 😊",
+    "Soooo… will you be my boyfriend? 👉👈"
+];
+
+function nextQuestion() {
+
+    document.getElementById("bgMusic").play();
+
+    const card = document.getElementById("card");
+    card.style.opacity = 0;
+
+    setTimeout(() => {
+        step++;
+        const questionText = document.getElementById("question");
+        const noBtn = document.getElementById("noBtn");
+
+        if (step < questions.length) {
+            questionText.innerText = questions[step];
+        }
+
+        if (step === questions.length - 1) {
+            noBtn.style.display = "block";
+            noBtn.style.left = "60%";
+            noBtn.style.top = "20px";
+            document.getElementById("yesBtn").innerText = "YES 💋";
+        }
+
+        if (step >= questions.length) {
+            showFinalConfession();
+        }
+
+        card.style.opacity = 1;
+
+    }, 400);
+}
+
+/* Typing animation */
+function typeWriter(text, element, speed = 40) {
+    let i = 0;
+    element.innerHTML = "";
+    function typing() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+function showFinalConfession() {
+    document.getElementById("card").innerHTML = `
+        <h1 id="finalText"></h1>
+        <p style="color:#6b46c1;">💜✨</p>
+    `;
+    createHearts();
+    sparkleBurst();
+
+    const finalMessage =
+        "YAYYYY..You just made me the happiest person ever! 💜\n\n" +
+        "I promise to always care for you,\n" +
+        "to make you laugh,\n" +
+        "and to choose you every single day 💕";
+
+    typeWriter(finalMessage, document.getElementById("finalText"));
+}
+
+/* YES sparkle burst */
+function sparkleBurst() {
+    for (let i = 0; i < 20; i++) {
+        const burst = document.createElement("div");
+        burst.classList.add("burst");
+        burst.innerHTML = "✨";
+        burst.style.left = (50 + (Math.random()*20-10)) + "vw";
+        burst.style.top = (50 + (Math.random()*20-10)) + "vh";
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1000);
+    }
+}
+
+/* Runaway NO + Grow YES */
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+function moveNoButton() {
+    const container = document.querySelector(".buttons");
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    yesScale += 0.1;
+    yesBtn.style.transform = `scale(${yesScale})`;
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+
+/* Sparkles + Petals */
+setInterval(() => {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML = "✦";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 5000);
+}, 600);
+
+setInterval(() => {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 10000);
+}, 900);
+
+/* Hearts */
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💜";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }, 300);
+}
+
+</script>
+</body>
+</html>
